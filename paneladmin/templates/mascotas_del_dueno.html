@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Mascotas de {{ dueno.username }}</h2>
+    <hr>
+
+    {% if mascotas %}
+        <div class="list-group">
+            {% for mascota in mascotas %}
+                <div class="list-group-item mb-3 shadow-sm" style="border-radius: 10px;">
+                    <h5>{{ mascota.nombre }}</h5>
+                    <p class="mb-1">
+                        Especie: {{ mascota.especie }} <br>
+                        Raza: {{ mascota.raza|default:"Sin raza" }} <br>
+                        Edad: {{ mascota.edad }} año/s
+                    </p>
+                    <a href="{% url 'turnos_de_mascota' mascota.id %}" class="btn btn-primary btn-sm mt-2">
+                        Ver turnos
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No tiene mascotas registradas.</p>
+    {% endif %}
+
+    <a href="{% url 'lista_duenos' %}" class="btn btn-secondary mt-3">
+        Volver a la lista
+    </a>
+</div>
+{% endblock %}

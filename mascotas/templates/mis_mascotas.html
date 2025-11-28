@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Mis Mascotas</h2>
+
+<a href="{% url 'registrar_mascota' %}" class="btn btn-primary mb-3">
+    Registrar nueva mascota
+</a>
+
+{% if mascotas %}
+    <ul>
+        {% for mascota in mascotas %}
+            <div class="list-group-item mb-3 shadow-sm" style="border-radius: 10px;">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5>{{ mascota.nombre }}</h5>
+
+            <p class="mb-1">
+                {{ mascota.especie }} / {{ mascota.raza }}  
+                — {{ mascota.edad }} año/s
+            </p>
+        </div>
+    </div>
+</div>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No tenés mascotas registradas aún.</p>
+{% endif %}
+
+{% endblock %}

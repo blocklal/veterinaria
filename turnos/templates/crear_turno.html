@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Solicitar nuevo turno</h2>
+
+    <form method="POST" class="card p-4 shadow-sm">
+        {% csrf_token %}
+        
+
+        <div class="mb-3">
+            <label class="form-label">Mascota</label>
+            {{ form.mascota }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.fecha.label }}</label>
+            {{ form.fecha }}
+            {% for error in form.fecha.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">{{ form.motivo.label }}</label>
+            {{ form.motivo }}
+            {% for error in form.motivo.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Solicitar turno</button>
+    </form>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const input = document.querySelector('input[type="datetime-local"]');
+
+    input.addEventListener("change", function () {
+        const value = this.value;
+        if (!value) return;
+
+        let [fecha, hora] = value.split("T");
+        let [h, m] = hora.split(":").map(Number);
+
+        if (m < 15) m = 0;
+        else if (m < 45) m = 30;
+        else m = 30;
+
+        m = m.toString().padStart(2, "0");
+        h = h.toString().padStart(2, "0");
+
+        this.value = `${fecha}T${h}:${m}`;
+    });
+});
+</script>
+
+
+{% endblock %}

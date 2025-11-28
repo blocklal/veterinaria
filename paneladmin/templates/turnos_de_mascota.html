@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Turnos de {{ mascota.nombre }}</h2>
+    <p class="text-muted">Dueño: {{ mascota.dueño.username }}</p>
+    <hr>
+
+    {% if turnos %}
+        <div class="list-group">
+            {% for turno in turnos %}
+                <div class="list-group-item mb-3 shadow-sm" style="border-radius: 10px;">
+                    <h5>{{ turno.fecha|date:"d/m/Y H:i" }}</h5>
+                    <p class="mb-1">{{ turno.motivo|default:"Sin motivo especificado" }}</p>
+
+                    <span class="badge 
+                        {% if turno.estado == 'pendiente' %} bg-warning text-dark
+                        {% elif turno.estado == 'aceptado' %} bg-success
+                        {% elif turno.estado == 'rechazado' %} bg-danger
+                        {% elif turno.estado == 'cancelado' %} bg-secondary
+                        {% endif %}
+                    ">
+                        {{ turno.get_estado_display }}
+                    </span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No tiene turnos registrados.</p>
+    {% endif %}
+
+    <a href="javascript:history.back()" class="btn btn-secondary mt-3">Volver</a>
+</div>
+{% endblock %}

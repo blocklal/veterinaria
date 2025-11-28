@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Turnos pendientes</h2>
+
+    {% if turnos %}
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Dueño</th>
+                    <th>Fecha</th>
+                    <th>Motivo</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for turno in turnos %}
+                <tr>
+                    <td>{{ turno.cliente.username }}</td>
+                    <td>{{ turno.fecha|date:"d/m/Y H:i" }}</td>
+                    <td>{{ turno.motivo|default:"(Sin motivo)" }}</td>
+                    <td>
+                        <a href="{% url 'aceptar_turno' turno.id %}"
+                           class="btn btn-success btn-sm">
+                            Aceptar
+                        </a>
+                        <a href="{% url 'rechazar_turno' turno.id %}"
+                           class="btn btn-success btn-sm">
+                            Rechazar
+                        </a>
+                    </td>
+                    
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <div class="alert alert-info">
+            No hay turnos pendientes.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

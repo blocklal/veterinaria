@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Mis Turnos Activos</h2>
+    <a href="{% url 'crear_turno' %}" class="btn btn-success">
+        Crear nuevo turno
+    </a>
+
+    {% if turnos %}
+        <div class="list-group">
+            {% for turno in turnos %}
+                <div class="list-group-item mb-3 shadow-sm" style="border-radius: 10px;">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5>{{ turno.mascota.nombre }} — {{ turno.fecha|date:"d/m/Y H:i" }}</h5>
+                            <p class="mb-1">{{ turno.motivo|default:"Sin motivo especificado" }}</p>
+
+                            <span class="badge 
+                                {% if turno.estado == 'pendiente' %} bg-warning text-dark
+                                {% elif turno.estado == 'aceptado' %} bg-success
+                                {% elif turno.estado == 'rechazado' %} bg-danger
+                                {% elif turno.estado == 'cancelado' %} bg-secondary
+                                {% endif %}
+                            ">
+                                {{ turno.get_estado_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="alert alert-info">
+            No tenés turnos activos por el momento.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

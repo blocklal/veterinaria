@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Dueños registrados</h2>
+
+    {% if duenos %}
+        <div class="list-group">
+            {% for dueno in duenos %}
+                <div class="list-group-item mb-3 shadow-sm" style="border-radius: 10px;">
+                    <div>
+                        <h5>{{ dueno.get_full_name|default:dueno.username }}</h5>
+                        <p class="mb-1">
+                            Email: {{ dueno.email }}<br>
+                            Mascotas registradas: {{ dueno.mascotas.count }}
+                        </p>
+                        <a href="{% url 'mascotas_del_dueno' dueno.id %}" class="btn btn-primary btn-sm">
+                            Ver mascotas
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No hay dueños registrados.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
